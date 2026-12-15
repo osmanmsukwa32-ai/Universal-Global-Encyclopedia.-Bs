@@ -1,3 +1,4 @@
+
 /* UNIVERSAL GLOBAL ENCYCLOPEDIA */
 
 * {
@@ -161,6 +162,7 @@ footer p {
         padding: 22px 15px;
     }
 }
+
 /* UNIVERSAL GLOBAL ENCYCLOPEDIA */
 
 * {
@@ -324,6 +326,7 @@ footer p {
         padding: 22px 15px;
     }
 }
+
 /* LANGUAGE SELECTOR */
 
 .language-box {
@@ -464,4 +467,290 @@ footer p {
     color: #d4af37;
     border-bottom: 2px solid #d4af37;
     padding-bottom: 8px;
+}
+
+/* =====================================
+   UGE GLOBAL LEARNING DIRECTORY
+   NEW ADDITION - PRESERVE OLD CSS
+===================================== */
+
+#learning-directory {
+    text-align: left;
+}
+
+#learning-directory > h2 {
+    text-align: center;
+    color: #092b59;
+}
+
+#learning-directory > p {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+#learning-directory > h3 {
+    color: #092b59;
+    margin-top: 35px;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #d6a52e;
+    font-size: 20px;
+}
+
+/* RESOURCE SEARCH */
+
+#learning-directory .resource-search {
+    text-align: center;
+    margin: 25px auto;
+}
+
+#resourceSearch {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    margin: 15px auto;
+    padding: 14px;
+    border: 2px solid #d6a52e;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#resourceCount {
+    text-align: center;
+    color: #164b78;
+    font-weight: bold;
+    margin: 10px 0 20px;
+}
+
+/* RESOURCE CARDS */
+
+#learning-directory .articles-container {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 15px;
+    margin: 15px 0 30px;
+}
+
+#learning-directory .resource-card {
+    background: #f8faff;
+    border: 1px solid #dce4f0;
+    border-left: 4px solid #d6a52e;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 0;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#learning-directory .resource-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+#learning-directory .resource-card h3 {
+    color: #092b59;
+    margin: 0 0 8px;
+    padding: 0;
+    border: none;
+    font-size: 18px;
+}
+
+#learning-directory .resource-card p {
+    font-size: 14px;
+    margin-bottom: 12px;
+    text-align: left;
+}
+
+#learning-directory .resource-card a {
+    display: inline-block;
+    color: #164b78;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 4px 0;
+}
+
+#learning-directory .resource-card a:hover {
+    color: #b18419;
+    text-decoration: underline;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    #learning-directory .articles-container {
+        grid-template-columns: 1fr;
+    }
+
+    #learning-directory .resource-card {
+        width: 100%;
+    }
+
+    #resourceSearch {
+        width: 100%;
+    }
+
+    #learning-directory > h3 {
+        font-size: 18px;
+    }
+
+}
+
+/* =====================================
+   UGE GLOBAL DIRECTORY
+   ADDITIONAL STYLES
+===================================== */
+
+#uge-global-directory {
+    padding: 55px 5%;
+    background: #f4f6fa;
+    color: #263348;
+}
+
+.uge-directory-heading {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 35px;
+}
+
+.uge-directory-heading span {
+    color: #b98720;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.uge-directory-heading h2 {
+    color: #071b35;
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.uge-directory-heading h3 {
+    color: #b98720;
+    font-size: 15px;
+    margin-top: 18px;
+}
+
+.uge-directory-search {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+}
+
+#ugeGlobalSearch {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #ccd3df;
+    border-radius: 7px;
+    font-size: 16px;
+    outline: none;
+}
+
+#ugeGlobalSearch:focus {
+    border-color: #d6a52e;
+    box-shadow: 0 0 0 3px rgba(214,165,46,.15);
+}
+
+#ugeDirectoryCount {
+    margin: 12px 0 25px;
+    font-size: 14px;
+}
+
+.uge-directory-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 30px;
+}
+
+.uge-directory-filters button {
+    padding: 10px 15px;
+    background: #071b35;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.uge-directory-filters button:hover {
+    background: #d6a52e;
+    color: #071b35;
+}
+
+.uge-directory-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(240px, 1fr)
+    );
+    gap: 20px;
+}
+
+.uge-resource {
+    background: white;
+    border: 1px solid #e4e8ee;
+    border-bottom: 4px solid #d6a52e;
+    padding: 23px;
+    border-radius: 9px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.05);
+    transition: transform .2s ease;
+}
+
+.uge-resource:hover {
+    transform: translateY(-4px);
+}
+
+.uge-resource-icon {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.uge-resource h3 {
+    color: #071b35;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.uge-resource p {
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.uge-resource a {
+    display: block;
+    text-decoration: none;
+    color: #164b78;
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.uge-resource a:hover {
+    color: #b98720;
+    text-decoration: underline;
+}
+
+.uge-resource[hidden] {
+    display: none !important;
+}
+
+@media(max-width:600px) {
+
+    #uge-global-directory {
+        padding: 40px 4%;
+    }
+
+    .uge-directory-heading h2 {
+        font-size: 25px;
+    }
+
+    .uge-directory-grid {
+        grid-template-columns: 1fr;
+    }
+
 }
