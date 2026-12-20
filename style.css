@@ -754,3 +754,148 @@ footer p {
     }
 
 }
+
+// ==========================================
+// UGE ARTICLES LIBRARY
+// FIXED STYLES - PRESERVE OLD DESIGN
+// ==========================================
+
+/* ARTICLE SEARCH RESULTS */
+
+#articleSearchResults .article-result {
+    background: #ffffff;
+    border: 1px solid #dce4f0;
+    border-left: 4px solid #d6a52e;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: left;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#articleSearchResults .article-result:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+#articleSearchResults .article-result h3 {
+    color: #092b59;
+    margin-bottom: 10px;
+}
+
+#articleSearchResults .article-result p {
+    color: #333333;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+#articleSearchResults .article-result button {
+    background: #071b3a;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 6px;
+}
+
+#articleSearchResults .article-result button:hover {
+    background: #d6a52e;
+    color: #071b3a;
+}
+
+
+/* PROFESSIONAL ARTICLE READER */
+
+#articleReader {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+#articleReader .full-article {
+    background: #ffffff;
+    border: 2px solid #d6a52e;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.10);
+    text-align: left;
+}
+
+#articleReader .full-article h2 {
+    color: #102b50;
+    font-size: 26px;
+    border-bottom: 2px solid #d6a52e;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+}
+
+#articleReader .full-article p {
+    color: #333333;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+#articleReader .full-article h3 {
+    margin-top: 25px;
+    color: #d4af37;
+    border-bottom: 2px solid #d4af37;
+    padding-bottom: 8px;
+}
+
+
+/* ARTICLE REFERENCES */
+
+#articleReader .full-article ul {
+    margin-top: 15px;
+    padding-left: 25px;
+}
+
+#articleReader .full-article li {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+#articleReader .full-article a {
+    color: #164b78;
+    text-decoration: none;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+#articleReader .full-article a:hover {
+    color: #b18419;
+    text-decoration: underline;
+}
+
+
+/* ARTICLE MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+    #articleSearchResults {
+        grid-template-columns: 1fr;
+        padding: 5px;
+    }
+
+    #articleSearchResults .article-result {
+        width: 100%;
+    }
+
+    #articleReader {
+        padding: 10px;
+    }
+
+    #articleReader .full-article {
+        padding: 18px;
+    }
+
+    #articleReader .full-article h2 {
+        font-size: 22px;
+    }
+
+    #articleReader .full-article p {
+        font-size: 15px;
+        text-align: left;
+    }
+
+}

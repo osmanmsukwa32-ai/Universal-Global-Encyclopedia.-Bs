@@ -1,3 +1,4 @@
+
 // ==========================================
 // UNIVERSAL GLOBAL ENCYCLOPEDIA (UGE)
 // MAIN JAVASCRIPT
@@ -194,7 +195,12 @@ function changeLanguage() {
 
 function showArticle(category) {
 
-    let articleContent = document.getElementById("articleContent");
+    // FIXED: HTML uses articleReader
+    let articleContent = document.getElementById("articleReader");
+
+    if (!articleContent) {
+        return;
+    }
 
     const articles = {
 
@@ -625,13 +631,20 @@ and sustainable development.
 
 function searchArticles() {
 
-    let input = document.getElementById("articleSearch").value.toLowerCase();
+    // FIXED: Use the IDs from index.html
+    let input = document.getElementById("articleSearchInput");
 
-    let results = document.getElementById("articleResults");
+    let results = document.getElementById("articleSearchResults");
+
+    if (!input || !results) {
+        return;
+    }
+
+    let searchText = input.value.toLowerCase();
 
     results.innerHTML = "";
 
-    if (input.trim() === "") {
+    if (searchText.trim() === "") {
 
         results.innerHTML = "<p>Please enter a keyword to search.</p>";
 
@@ -648,7 +661,7 @@ function searchArticles() {
             article.keywords.toLowerCase() + " " +
             article.description.toLowerCase();
 
-        if (searchableText.includes(input)) {
+        if (searchableText.includes(searchText)) {
 
             found++;
 
@@ -688,7 +701,12 @@ function readArticle(index) {
 
     let article = articleDatabase[index];
 
+    // FIXED: HTML uses articleReader
     let reader = document.getElementById("articleReader");
+
+    if (!reader) {
+        return;
+    }
 
     if (!article) {
 
@@ -840,6 +858,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
 });
 
+
 /* =====================================
    UGE GLOBAL DIRECTORY SEARCH
    AND CATEGORY FILTERS
@@ -925,7 +944,9 @@ function ugeFilterDirectory(category) {
 }
 
 
-// INITIALIZE DIRECTORY
+// ==========================================
+// 10. INITIALIZE UGE GLOBAL DIRECTORY
+// ==========================================
 
 document.addEventListener("DOMContentLoaded", function() {
 
