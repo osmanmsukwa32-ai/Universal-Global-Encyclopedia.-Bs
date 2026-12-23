@@ -1,62 +1,58 @@
 
-// ==========================================
-// UNIVERSAL GLOBAL ENCYCLOPEDIA (UGE)
-// MAIN JAVASCRIPT
-// ==========================================
+/* =====================================================
+   UNIVERSAL GLOBAL ENCYCLOPEDIA (UGE)
+   COMPLETE MAIN JAVASCRIPT
+   UGE × UGDC DIGITAL ECOSYSTEM
+===================================================== */
 
 
-// ==========================================
-// 1. WEBSITE SEARCH
-// ==========================================
+/* =====================================================
+   1. WEBSITE SEARCH
+===================================================== */
 
 function searchWebsite() {
 
-    let input = document.getElementById("searchInput").value.toLowerCase();
+    const input = document.getElementById("searchInput");
+    const result = document.getElementById("searchResult");
 
-    let sections = document.querySelectorAll("main section");
+    if (!input || !result) return;
 
-    let found = false;
+    const keyword = input.value.toLowerCase().trim();
 
-    if (input.trim() === "") {
-        document.getElementById("searchResult").innerText =
-            "Please enter something to search.";
+    const sections = document.querySelectorAll("main section");
+
+    if (!keyword) {
+        result.innerText = "Please enter something to search.";
         return;
     }
 
+    let found = false;
+
     sections.forEach(function(section) {
 
-        let text = section.innerText.toLowerCase();
+        const text = section.innerText.toLowerCase();
 
-        if (text.includes(input)) {
+        if (text.includes(keyword)) {
 
             section.scrollIntoView({
                 behavior: "smooth"
             });
 
             found = true;
-
         }
 
     });
 
-    if (found) {
-
-        document.getElementById("searchResult").innerText =
-            "Information found!";
-
-    } else {
-
-        document.getElementById("searchResult").innerText =
-            "No information found. Try another keyword.";
-
-    }
+    result.innerText = found
+        ? "Information found!"
+        : "No information found. Try another keyword.";
 
 }
 
 
-// ==========================================
-// 2. LANGUAGE TRANSLATIONS
-// ==========================================
+/* =====================================================
+   2. LANGUAGE TRANSLATIONS
+===================================================== */
 
 const translations = {
 
@@ -154,124 +150,126 @@ const translations = {
 };
 
 
-// ==========================================
-// 3. CHANGE WEBSITE LANGUAGE
-// ==========================================
+/* =====================================================
+   3. CHANGE WEBSITE LANGUAGE
+===================================================== */
 
 function changeLanguage() {
 
-    let language = document.getElementById("languageSelect").value;
+    const selector = document.getElementById("languageSelect");
 
-    let t = translations[language];
+    if (!selector) return;
 
-    if (!t) {
-        return;
-    }
+    const language = selector.value;
+    const t = translations[language];
 
-    document.getElementById("tagline").innerText = t.tagline;
+    if (!t) return;
 
-    document.getElementById("navHome").innerText = t.home;
+    const elements = {
+        tagline: t.tagline,
+        navHome: t.home,
+        navEducation: t.education,
+        navBusiness: t.business,
+        navTechnology: t.technology,
+        navAbout: t.about,
+        welcomeTitle: t.welcome,
+        homeDescription: t.description,
+        searchButton: t.search
+    };
 
-    document.getElementById("navEducation").innerText = t.education;
+    Object.keys(elements).forEach(function(id) {
 
-    document.getElementById("navBusiness").innerText = t.business;
+        const element = document.getElementById(id);
 
-    document.getElementById("navTechnology").innerText = t.technology;
+        if (element) {
+            element.innerText = elements[id];
+        }
 
-    document.getElementById("navAbout").innerText = t.about;
-
-    document.getElementById("welcomeTitle").innerText = t.welcome;
-
-    document.getElementById("homeDescription").innerText = t.description;
-
-    document.getElementById("searchButton").innerText = t.search;
+    });
 
 }
 
 
-// ==========================================
-// 4. ARTICLE CATEGORY DISPLAY
-// ==========================================
+/* =====================================================
+   4. ARTICLE CATEGORY DISPLAY
+===================================================== */
 
 function showArticle(category) {
 
-    // FIXED: HTML uses articleReader
-    let articleContent = document.getElementById("articleReader");
+    const articleContent = document.getElementById("articleReader");
 
-    if (!articleContent) {
-        return;
-    }
+    if (!articleContent) return;
 
     const articles = {
 
         science: `
             <h3>Science and Education</h3>
             <p>
-            Science is the systematic study of the natural world
-            through observation, experiments and research.
+                Science is the systematic study of the natural world
+                through observation, experiments and research.
             </p>
             <p>
-            Education helps people develop knowledge, skills,
-            creativity and critical thinking.
+                Education helps people develop knowledge, skills,
+                creativity and critical thinking.
             </p>
         `,
 
         history: `
             <h3>History and Civilization</h3>
             <p>
-            History is the study of past events, societies,
-            cultures and human development.
+                History is the study of past events, societies,
+                cultures and human development.
             </p>
             <p>
-            Understanding history helps humanity learn from
-            previous generations.
+                Understanding history helps humanity learn from
+                previous generations.
             </p>
         `,
 
         business: `
             <h3>Business and Entrepreneurship</h3>
             <p>
-            Business involves creating products and services
-            that solve problems and provide value.
+                Business involves creating products and services
+                that solve problems and provide value.
             </p>
             <p>
-            Entrepreneurship encourages innovation,
-            creativity and economic development.
+                Entrepreneurship encourages innovation,
+                creativity and economic development.
             </p>
         `,
 
         technology: `
             <h3>Technology and Innovation</h3>
             <p>
-            Technology uses scientific knowledge to develop
-            tools, systems and solutions.
+                Technology uses scientific knowledge to develop
+                tools, systems and solutions.
             </p>
             <p>
-            Artificial Intelligence, computers and software
-            are examples of modern technology.
+                Artificial Intelligence, computers and software
+                are examples of modern technology.
             </p>
         `,
 
         environment: `
             <h3>Environment and Nature</h3>
             <p>
-            The environment includes air, water, land,
-            plants, animals and ecosystems.
+                The environment includes air, water, land,
+                plants, animals and ecosystems.
             </p>
             <p>
-            Protecting the environment supports life
-            and sustainable development.
+                Protecting the environment supports life
+                and sustainable development.
             </p>
         `,
 
         geography: `
             <h3>Geography and the World</h3>
             <p>
-            Geography studies Earth's physical features,
-            people, places and environments.
+                Geography studies Earth's physical features,
+                people, places and environments.
             </p>
             <p>
-            It helps us understand our planet and its resources.
+                It helps us understand our planet and its resources.
             </p>
         `
 
@@ -280,24 +278,24 @@ function showArticle(category) {
     articleContent.innerHTML =
         articles[category] || "<p>Article not found.</p>";
 
+    articleContent.scrollIntoView({
+        behavior: "smooth"
+    });
+
 }
 
 
-// ==========================================
-// 5. ARTICLE DATABASE
-// ==========================================
+/* =====================================================
+   5. ARTICLE DATABASE
+===================================================== */
 
 const articleDatabase = [
 
     {
         title: "Science and Education",
-
         category: "Science",
-
         keywords: "science education learning research knowledge",
-
         description: "Understanding science, education and human knowledge.",
-
         content: `
 Science is the systematic study of the natural world.
 
@@ -309,7 +307,6 @@ skills, creativity and critical thinking.
 
 Science and education work together to improve human life.
         `,
-
         references: [
             {
                 name: "UNESCO",
@@ -324,13 +321,9 @@ Science and education work together to improve human life.
 
     {
         title: "African History and Civilizations",
-
         category: "History",
-
         keywords: "Africa history civilization ancient Egypt culture",
-
         description: "Explore African history, civilizations and cultural development.",
-
         content: `
 Africa has a long and diverse history.
 
@@ -343,7 +336,6 @@ contributed to human civilization.
 Studying African history helps us understand the development
 of humanity and the contributions of African societies.
         `,
-
         references: [
             {
                 name: "UNESCO World Heritage",
@@ -358,13 +350,9 @@ of humanity and the contributions of African societies.
 
     {
         title: "Business, Entrepreneurship and Finance",
-
         category: "Business",
-
         keywords: "business entrepreneurship finance money company",
-
         description: "Learn about business creation, financial knowledge and entrepreneurship.",
-
         content: `
 Business involves creating and providing products or services
 that solve problems and provide value to customers.
@@ -378,7 +366,6 @@ manage money, budgets, savings and investments.
 Innovation and problem-solving are important elements
 of successful entrepreneurship.
         `,
-
         references: [
             {
                 name: "World Bank",
@@ -393,13 +380,9 @@ of successful entrepreneurship.
 
     {
         title: "Technology and Artificial Intelligence",
-
         category: "Technology",
-
         keywords: "technology artificial intelligence AI computers programming",
-
         description: "Understand computers, software, programming and artificial intelligence.",
-
         content: `
 Technology is the application of scientific knowledge
 to create tools, systems and solutions.
@@ -417,19 +400,23 @@ that normally require human intelligence.
 Machine learning is one area of artificial intelligence
 where systems learn patterns from data.
         `,
-
-        references: []
+        references: [
+            {
+                name: "Google AI",
+                url: "https://ai.google/"
+            },
+            {
+                name: "IBM",
+                url: "https://www.ibm.com/artificial-intelligence"
+            }
+        ]
     },
 
     {
         title: "Health and Environmental Protection",
-
         category: "Environment",
-
         keywords: "health environment nature protection pollution",
-
         description: "Learn about human well-being and environmental protection.",
-
         content: `
 Human health and environmental protection are connected.
 
@@ -442,7 +429,6 @@ animals and ecosystems.
 Protecting natural resources helps support
 a healthier and more sustainable future.
         `,
-
         references: [
             {
                 name: "World Health Organization",
@@ -457,13 +443,9 @@ a healthier and more sustainable future.
 
     {
         title: "Agriculture and Food Security",
-
         category: "Agriculture",
-
         keywords: "agriculture farming food security crops soil",
-
         description: "Explore farming, food production and sustainable agriculture.",
-
         content: `
 Agriculture is the practice of growing crops
 and raising animals for food and other products.
@@ -476,7 +458,6 @@ technology, irrigation, soil management and research.
 Sustainable agriculture aims to produce food
 while protecting natural resources.
         `,
-
         references: [
             {
                 name: "Food and Agriculture Organization",
@@ -491,13 +472,9 @@ while protecting natural resources.
 
     {
         title: "World History and Civilization",
-
         category: "History",
-
         keywords: "world history civilization society culture ancient modern",
-
         description: "Explore the development of human societies around the world.",
-
         content: `
 Human civilization has developed over thousands of years.
 
@@ -510,7 +487,6 @@ migration, exploration, communication and trade.
 World history helps us understand how human societies
 have changed over time.
         `,
-
         references: [
             {
                 name: "UNESCO",
@@ -525,13 +501,9 @@ have changed over time.
 
     {
         title: "Cybersecurity and Digital Safety",
-
         category: "Technology",
-
         keywords: "cybersecurity internet safety privacy passwords digital security",
-
         description: "Learn how to protect information, devices and online accounts.",
-
         content: `
 Cybersecurity is the practice of protecting computers,
 networks, systems and information from digital threats.
@@ -545,7 +517,6 @@ protect personal information and use trusted services.
 Digital safety is important for individuals,
 businesses and educational institutions.
         `,
-
         references: [
             {
                 name: "Cybersecurity and Infrastructure Security Agency",
@@ -560,13 +531,9 @@ businesses and educational institutions.
 
     {
         title: "Mathematics and Engineering",
-
         category: "Science",
-
         keywords: "mathematics engineering numbers calculations design",
-
         description: "Understand mathematics, engineering and problem-solving.",
-
         content: `
 Mathematics is the study of numbers, patterns,
 structures, quantities and relationships.
@@ -580,7 +547,6 @@ electronics, software, energy and transportation.
 Mathematics and engineering help solve
 real-world problems.
         `,
-
         references: [
             {
                 name: "UNESCO",
@@ -595,13 +561,9 @@ real-world problems.
 
     {
         title: "Geography and World Environment",
-
         category: "Geography",
-
         keywords: "geography world environment earth climate continents",
-
         description: "Discover Earth's features, continents, climate and natural resources.",
-
         content: `
 Geography is the study of Earth, its physical features,
 people, places and environments.
@@ -615,7 +577,6 @@ interact with the environment.
 It also supports planning, conservation
 and sustainable development.
         `,
-
         references: [
             "https://www.nationalgeographic.com/",
             "https://www.unep.org/"
@@ -625,28 +586,26 @@ and sustainable development.
 ];
 
 
-// ==========================================
-// 6. SEARCH ARTICLES
-// ==========================================
+/* =====================================================
+   6. SEARCH ARTICLES
+===================================================== */
 
 function searchArticles() {
 
-    // FIXED: Use the IDs from index.html
-    let input = document.getElementById("articleSearchInput");
+    const input = document.getElementById("articleSearchInput");
 
-    let results = document.getElementById("articleSearchResults");
+    const results = document.getElementById("articleSearchResults");
 
-    if (!input || !results) {
-        return;
-    }
+    if (!input || !results) return;
 
-    let searchText = input.value.toLowerCase();
+    const searchText = input.value.toLowerCase().trim();
 
     results.innerHTML = "";
 
-    if (searchText.trim() === "") {
+    if (!searchText) {
 
-        results.innerHTML = "<p>Please enter a keyword to search.</p>";
+        results.innerHTML =
+            "<p>Please enter a keyword to search.</p>";
 
         return;
     }
@@ -655,29 +614,39 @@ function searchArticles() {
 
     articleDatabase.forEach(function(article, index) {
 
-        let searchableText =
-            article.title.toLowerCase() + " " +
-            article.category.toLowerCase() + " " +
-            article.keywords.toLowerCase() + " " +
-            article.description.toLowerCase();
+        const searchableText = (
+            article.title + " " +
+            article.category + " " +
+            article.keywords + " " +
+            article.description
+        ).toLowerCase();
 
         if (searchableText.includes(searchText)) {
 
             found++;
 
-            results.innerHTML += `
-                <div class="article-result">
+            const card = document.createElement("div");
 
-                    <h3>${article.title}</h3>
+            card.className = "article-result";
 
-                    <p>${article.description}</p>
+            const title = document.createElement("h3");
+            title.textContent = article.title;
 
-                    <button onclick="readArticle(${index})">
-                        Read Article
-                    </button>
+            const description = document.createElement("p");
+            description.textContent = article.description;
 
-                </div>
-            `;
+            const button = document.createElement("button");
+            button.textContent = "Read Article";
+
+            button.addEventListener("click", function() {
+                readArticle(index);
+            });
+
+            card.appendChild(title);
+            card.appendChild(description);
+            card.appendChild(button);
+
+            results.appendChild(card);
 
         }
 
@@ -693,20 +662,17 @@ function searchArticles() {
 }
 
 
-// ==========================================
-// 7. READ ARTICLE
-// ==========================================
+/* =====================================================
+   7. READ ARTICLE
+===================================================== */
 
 function readArticle(index) {
 
-    let article = articleDatabase[index];
+    const article = articleDatabase[index];
 
-    // FIXED: HTML uses articleReader
-    let reader = document.getElementById("articleReader");
+    const reader = document.getElementById("articleReader");
 
-    if (!reader) {
-        return;
-    }
+    if (!reader) return;
 
     if (!article) {
 
@@ -715,15 +681,17 @@ function readArticle(index) {
         return;
     }
 
-    let paragraphs = article.content
-        .trim()
-        .split("\n\n");
+    const paragraphs = article.content.trim().split(/\n\s*\n/);
 
     let contentHTML = "";
 
     paragraphs.forEach(function(paragraph) {
 
-        contentHTML += `<p>${paragraph.trim()}</p>`;
+        const p = document.createElement("p");
+
+        p.textContent = paragraph.trim();
+
+        contentHTML += p.outerHTML;
 
     });
 
@@ -731,26 +699,34 @@ function readArticle(index) {
 
     if (article.references && article.references.length > 0) {
 
-        referencesHTML = "<h3>References and Further Learning</h3><ul>";
+        referencesHTML = `
+            <h3>References and Further Learning</h3>
+            <ul>
+        `;
 
         article.references.forEach(function(reference) {
 
+            let name;
+            let url;
+
             if (typeof reference === "string") {
-
-                referencesHTML += `
-                    <li>
-                        <a href="${reference}" target="_blank" rel="noopener noreferrer">
-                            ${reference}
-                        </a>
-                    </li>
-                `;
-
+                name = reference;
+                url = reference;
             } else {
+                name = reference.name;
+                url = reference.url;
+            }
+
+            const safeURL = /^https?:\/\//i.test(url);
+
+            if (safeURL) {
 
                 referencesHTML += `
                     <li>
-                        <a href="${reference.url}" target="_blank" rel="noopener noreferrer">
-                            ${reference.name}
+                        <a href="${url}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                           ${name}
                         </a>
                     </li>
                 `;
@@ -764,7 +740,6 @@ function readArticle(index) {
     }
 
     reader.innerHTML = `
-
         <article class="full-article">
 
             <h2>${article.title}</h2>
@@ -776,7 +751,6 @@ function readArticle(index) {
             ${referencesHTML}
 
         </article>
-
     `;
 
     reader.scrollIntoView({
@@ -786,46 +760,39 @@ function readArticle(index) {
 }
 
 
-// ==========================================
-// 8. LEARNING DIRECTORY SEARCH
-// NEW FEATURE - ADDED WITHOUT CHANGING OLD
-// ==========================================
+/* =====================================================
+   8. LEARNING DIRECTORY SEARCH
+===================================================== */
 
 function filterResources() {
 
-    let input = document.getElementById("resourceSearch");
+    const input = document.getElementById("resourceSearch");
 
-    let resourceCount = document.getElementById("resourceCount");
+    const resourceCount = document.getElementById("resourceCount");
 
-    let cards = document.querySelectorAll(
+    const cards = document.querySelectorAll(
         "#learning-directory .resource-card"
     );
 
-    if (!input) {
-        return;
-    }
+    if (!input) return;
 
-    let searchText = input.value.toLowerCase().trim();
+    const searchText = input.value.toLowerCase().trim();
 
     let visibleCount = 0;
 
     cards.forEach(function(card) {
 
-        let cardText = (
+        const cardText = (
             card.innerText + " " +
             (card.getAttribute("data-search") || "")
         ).toLowerCase();
 
-        if (cardText.includes(searchText)) {
+        const matches = cardText.includes(searchText);
 
-            card.style.display = "";
+        card.style.display = matches ? "" : "none";
 
+        if (matches) {
             visibleCount++;
-
-        } else {
-
-            card.style.display = "none";
-
         }
 
     });
@@ -840,29 +807,9 @@ function filterResources() {
 }
 
 
-// ==========================================
-// 9. INITIALIZE LEARNING DIRECTORY
-// ==========================================
-
-document.addEventListener("DOMContentLoaded", function() {
-
-    let resourceSearch = document.getElementById("resourceSearch");
-
-    if (resourceSearch) {
-
-        resourceSearch.addEventListener("input", filterResources);
-
-        filterResources();
-
-    }
-
-});
-
-
-/* =====================================
-   UGE GLOBAL DIRECTORY SEARCH
-   AND CATEGORY FILTERS
-===================================== */
+/* =====================================================
+   9. UGE GLOBAL DIRECTORY SEARCH
+===================================================== */
 
 function ugeSearchDirectory() {
 
@@ -874,7 +821,7 @@ function ugeSearchDirectory() {
 
     const count = document.getElementById("ugeDirectoryCount");
 
-    if (!input || !count) return;
+    if (!input) return;
 
     const query = input.value.toLowerCase().trim();
 
@@ -898,11 +845,19 @@ function ugeSearchDirectory() {
 
     });
 
-    count.textContent =
-        visible + " knowledge categories/resources displayed.";
+    if (count) {
+
+        count.textContent =
+            visible + " knowledge categories/resources displayed.";
+
+    }
 
 }
 
+
+/* =====================================================
+   10. UGE GLOBAL DIRECTORY CATEGORY FILTERS
+===================================================== */
 
 function ugeFilterDirectory(category) {
 
@@ -944,12 +899,98 @@ function ugeFilterDirectory(category) {
 }
 
 
-// ==========================================
-// 10. INITIALIZE UGE GLOBAL DIRECTORY
-// ==========================================
+/* =====================================================
+   11. UGE × UGDC ECOSYSTEM NAVIGATION
+===================================================== */
+
+function openUGEPlatform(platform) {
+
+    const platforms = {
+
+        ugdc: "https://osmanmsukwa32-ai.github.io/UGDC-OFFICIAL-WEBSITE-/",
+
+        uge: "https://osmanmsukwa32-ai.github.io/Universal-Global-Encyclopedia.-Bs/",
+
+        eliteshop: "https://osmanmsukwa32-ai.github.io/Eliteshop-/",
+
+        agriculture: "https://osmanmsukwa32-ai.github.io/UGE-Cannabis-and-Agriculture/"
+
+    };
+
+    const url = platforms[platform];
+
+    if (url) {
+        window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+}
+
+
+/* =====================================================
+   12. INITIALIZE UGE WEBSITE
+===================================================== */
 
 document.addEventListener("DOMContentLoaded", function() {
 
-    ugeSearchDirectory();
+    // Learning resources search
+    const resourceSearch = document.getElementById("resourceSearch");
+
+    if (resourceSearch) {
+
+        resourceSearch.addEventListener("input", filterResources);
+
+        filterResources();
+
+    }
+
+    // Global directory search
+    const globalSearch = document.getElementById("ugeGlobalSearch");
+
+    if (globalSearch) {
+
+        globalSearch.addEventListener("input", ugeSearchDirectory);
+
+        ugeSearchDirectory();
+
+    }
+
+    // Article search with Enter key
+    const articleSearch = document.getElementById("articleSearchInput");
+
+    if (articleSearch) {
+
+        articleSearch.addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+                searchArticles();
+            }
+
+        });
+
+    }
+
+    // Main website search with Enter key
+    const websiteSearch = document.getElementById("searchInput");
+
+    if (websiteSearch) {
+
+        websiteSearch.addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+                searchWebsite();
+            }
+
+        });
+
+    }
+
+    // Automatic copyright year
+    const year = document.getElementById("year");
+
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
+
+    console.log("UGE Digital Ecosystem Loaded Successfully!");
 
 });

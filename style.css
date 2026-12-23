@@ -1,5 +1,11 @@
 
-/* UNIVERSAL GLOBAL ENCYCLOPEDIA */
+/* =====================================================
+   UNIVERSAL GLOBAL ENCYCLOPEDIA
+   COMPLETE MAIN STYLESHEET
+   UGE × UGDC CONNECTED DIGITAL ECOSYSTEM
+===================================================== */
+
+/* GLOBAL RESET */
 
 * {
     margin: 0;
@@ -15,7 +21,9 @@ body {
     line-height: 1.7;
 }
 
-/* HEADER */
+/* =====================================================
+   HEADER
+===================================================== */
 
 header {
     background: #071b3a;
@@ -35,7 +43,9 @@ header p {
     margin-bottom: 18px;
 }
 
-/* NAVIGATION */
+/* =====================================================
+   NAVIGATION
+===================================================== */
 
 nav {
     display: flex;
@@ -57,7 +67,9 @@ nav a:hover {
     color: #071b3a;
 }
 
-/* MAIN CONTENT */
+/* =====================================================
+   MAIN CONTENT
+===================================================== */
 
 main {
     max-width: 1100px;
@@ -79,7 +91,9 @@ section h2 {
     margin-bottom: 12px;
 }
 
-/* HOME SECTION */
+/* =====================================================
+   HOME SECTION
+===================================================== */
 
 #home {
     text-align: center;
@@ -117,217 +131,9 @@ button:hover {
     color: white;
 }
 
-/* FOOTER */
-
-footer {
-    background: #071b3a;
-    color: white;
-    text-align: center;
-    padding: 25px 10px;
-    margin-top: 30px;
-}
-
-footer p {
-    margin: 5px;
-    color: #e5b83e;
-}
-
-/* MOBILE RESPONSIVE DESIGN */
-
-@media (max-width: 600px) {
-
-    header h1 {
-        font-size: 21px;
-    }
-
-    nav {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    nav a {
-        width: 90%;
-        background: #102b50;
-    }
-
-    input {
-        width: 100%;
-    }
-
-    #home h2 {
-        font-size: 22px;
-    }
-
-    section {
-        padding: 22px 15px;
-    }
-}
-
-/* UNIVERSAL GLOBAL ENCYCLOPEDIA */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f7fc;
-    color: #17233b;
-    line-height: 1.7;
-}
-
-/* HEADER */
-
-header {
-    background: #071b3a;
-    color: white;
-    text-align: center;
-    padding: 25px 12px;
-}
-
-header h1 {
-    color: #e5b83e;
-    font-size: 25px;
-    margin-bottom: 8px;
-}
-
-header p {
-    color: #ffffff;
-    margin-bottom: 18px;
-}
-
-/* NAVIGATION */
-
-nav {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    padding: 9px 13px;
-    border-radius: 6px;
-    font-weight: bold;
-}
-
-nav a:hover {
-    background: #d6a52e;
-    color: #071b3a;
-}
-
-/* MAIN CONTENT */
-
-main {
-    max-width: 1100px;
-    margin: auto;
-    padding: 20px;
-}
-
-section {
-    background: white;
-    padding: 30px 20px;
-    margin: 20px 0;
-    border-radius: 12px;
-    border-left: 5px solid #d6a52e;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-}
-
-section h2 {
-    color: #092b59;
-    margin-bottom: 12px;
-}
-
-/* HOME SECTION */
-
-#home {
-    text-align: center;
-    background: #e8effa;
-    padding: 45px 20px;
-}
-
-#home h2 {
-    font-size: 27px;
-}
-
-input {
-    width: 70%;
-    max-width: 450px;
-    padding: 13px;
-    margin-top: 20px;
-    border: 1px solid #aab8cc;
-    border-radius: 7px;
-    font-size: 16px;
-}
-
-button {
-    background: #d6a52e;
-    color: #071b3a;
-    border: none;
-    padding: 13px 20px;
-    margin: 8px;
-    border-radius: 7px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #071b3a;
-    color: white;
-}
-
-/* FOOTER */
-
-footer {
-    background: #071b3a;
-    color: white;
-    text-align: center;
-    padding: 25px 10px;
-    margin-top: 30px;
-}
-
-footer p {
-    margin: 5px;
-    color: #e5b83e;
-}
-
-/* MOBILE RESPONSIVE DESIGN */
-
-@media (max-width: 600px) {
-
-    header h1 {
-        font-size: 21px;
-    }
-
-    nav {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    nav a {
-        width: 90%;
-        background: #102b50;
-    }
-
-    input {
-        width: 100%;
-    }
-
-    #home h2 {
-        font-size: 22px;
-    }
-
-    section {
-        padding: 22px 15px;
-    }
-}
-
-/* LANGUAGE SELECTOR */
+/* =====================================================
+   LANGUAGE SELECTOR
+===================================================== */
 
 .language-box {
     display: flex;
@@ -359,120 +165,9 @@ footer p {
     outline: 2px solid #e5b83e;
 }
 
-/* ARTICLE SEARCH RESULTS */
-
-.article-search {
-    max-width: 700px;
-    margin: 25px auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    padding: 10px;
-}
-
-.article-search input {
-    flex: 1;
-    min-width: 200px;
-    padding: 13px;
-    border: 2px solid #d6a52e;
-    border-radius: 7px;
-    font-size: 15px;
-}
-
-.article-search button {
-    padding: 13px 18px;
-    background: #102b50;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.article-search button:hover {
-    background: #d6a52e;
-    color: #102b50;
-}
-
-#articleSearchResults {
-    max-width: 900px;
-    margin: 20px auto;
-    padding: 10px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 15px;
-}
-
-#articleSearchResults .article-card {
-    text-align: left;
-}
-
-/* PROFESSIONAL ARTICLE READER */
-
-#articleReader {
-    max-width: 900px;
-    margin: 30px auto;
-    padding: 20px;
-}
-
-#articleReader .article-card {
-    background: #ffffff;
-    border: 2px solid #d6a52e;
-    border-radius: 12px;
-    padding: 25px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.10);
-    text-align: left;
-}
-
-#articleReader h2 {
-    color: #102b50;
-    font-size: 26px;
-    border-bottom: 2px solid #d6a52e;
-    padding-bottom: 12px;
-}
-
-#articleReader p {
-    color: #333333;
-    font-size: 17px;
-    line-height: 1.9;
-    text-align: justify;
-}
-
-/* UGE Article References */
-
-.article-references {
-    margin-top: 15px;
-    padding-left: 25px;
-}
-
-.article-references li {
-    margin-bottom: 12px;
-    line-height: 1.6;
-}
-
-.article-references a {
-    color: #1d4ed8;
-    text-decoration: none;
-    font-weight: 500;
-}
-
-.article-references a:hover {
-    color: #d4af37;
-    text-decoration: underline;
-}
-
-#articleReader h3 {
-    margin-top: 25px;
-    color: #d4af37;
-    border-bottom: 2px solid #d4af37;
-    padding-bottom: 8px;
-}
-
-/* =====================================
-   UGE GLOBAL LEARNING DIRECTORY
-   NEW ADDITION - PRESERVE OLD CSS
-===================================== */
+/* =====================================================
+   LEARNING DIRECTORY
+===================================================== */
 
 #learning-directory {
     text-align: left;
@@ -497,7 +192,7 @@ footer p {
     font-size: 20px;
 }
 
-/* RESOURCE SEARCH */
+/* LEARNING RESOURCE SEARCH */
 
 #learning-directory .resource-search {
     text-align: center;
@@ -522,7 +217,7 @@ footer p {
     margin: 10px 0 20px;
 }
 
-/* RESOURCE CARDS */
+/* LEARNING RESOURCE CARDS */
 
 #learning-directory .articles-container {
     display: grid;
@@ -577,32 +272,9 @@ footer p {
     text-decoration: underline;
 }
 
-/* MOBILE RESPONSIVE */
-
-@media (max-width: 600px) {
-
-    #learning-directory .articles-container {
-        grid-template-columns: 1fr;
-    }
-
-    #learning-directory .resource-card {
-        width: 100%;
-    }
-
-    #resourceSearch {
-        width: 100%;
-    }
-
-    #learning-directory > h3 {
-        font-size: 18px;
-    }
-
-}
-
-/* =====================================
-   UGE GLOBAL DIRECTORY
-   ADDITIONAL STYLES
-===================================== */
+/* =====================================================
+   UGE GLOBAL KNOWLEDGE DIRECTORY
+===================================================== */
 
 #uge-global-directory {
     padding: 55px 5%;
@@ -634,6 +306,8 @@ footer p {
     margin-top: 18px;
 }
 
+/* GLOBAL DIRECTORY SEARCH */
+
 .uge-directory-search {
     max-width: 750px;
     margin: auto;
@@ -659,6 +333,8 @@ footer p {
     font-size: 14px;
 }
 
+/* DIRECTORY FILTER BUTTONS */
+
 .uge-directory-filters {
     display: flex;
     justify-content: center;
@@ -681,6 +357,8 @@ footer p {
     color: #071b35;
 }
 
+/* DIRECTORY GRID */
+
 .uge-directory-grid {
     display: grid;
     grid-template-columns: repeat(
@@ -689,6 +367,8 @@ footer p {
     );
     gap: 20px;
 }
+
+/* DIRECTORY RESOURCE CARDS */
 
 .uge-resource {
     background: white;
@@ -739,28 +419,61 @@ footer p {
     display: none !important;
 }
 
-@media(max-width:600px) {
+/* =====================================================
+   ARTICLE SEARCH
+===================================================== */
 
-    #uge-global-directory {
-        padding: 40px 4%;
-    }
-
-    .uge-directory-heading h2 {
-        font-size: 25px;
-    }
-
-    .uge-directory-grid {
-        grid-template-columns: 1fr;
-    }
-
+.article-search {
+    max-width: 700px;
+    margin: 25px auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
 }
 
-// ==========================================
-// UGE ARTICLES LIBRARY
-// FIXED STYLES - PRESERVE OLD DESIGN
-// ==========================================
+.article-search input {
+    flex: 1;
+    min-width: 200px;
+    padding: 13px;
+    border: 2px solid #d6a52e;
+    border-radius: 7px;
+    font-size: 15px;
+}
 
-/* ARTICLE SEARCH RESULTS */
+.article-search button {
+    padding: 13px 18px;
+    background: #102b50;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.article-search button:hover {
+    background: #d6a52e;
+    color: #102b50;
+}
+
+#articleSearchResults {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 15px;
+}
+
+#articleSearchResults .article-card {
+    text-align: left;
+}
+
+/* ARTICLE SEARCH RESULT CARDS */
 
 #articleSearchResults .article-result {
     background: #ffffff;
@@ -801,8 +514,9 @@ footer p {
     color: #071b3a;
 }
 
-
-/* PROFESSIONAL ARTICLE READER */
+/* =====================================================
+   PROFESSIONAL ARTICLE READER
+===================================================== */
 
 #articleReader {
     max-width: 900px;
@@ -810,6 +524,7 @@ footer p {
     padding: 20px;
 }
 
+#articleReader .article-card,
 #articleReader .full-article {
     background: #ffffff;
     border: 2px solid #d6a52e;
@@ -819,6 +534,7 @@ footer p {
     text-align: left;
 }
 
+#articleReader h2,
 #articleReader .full-article h2 {
     color: #102b50;
     font-size: 26px;
@@ -827,6 +543,7 @@ footer p {
     margin-bottom: 18px;
 }
 
+#articleReader p,
 #articleReader .full-article p {
     color: #333333;
     font-size: 17px;
@@ -835,6 +552,7 @@ footer p {
     text-align: justify;
 }
 
+#articleReader h3,
 #articleReader .full-article h3 {
     margin-top: 25px;
     color: #d4af37;
@@ -842,19 +560,21 @@ footer p {
     padding-bottom: 8px;
 }
 
-
 /* ARTICLE REFERENCES */
 
+.article-references,
 #articleReader .full-article ul {
     margin-top: 15px;
     padding-left: 25px;
 }
 
+.article-references li,
 #articleReader .full-article li {
     margin-bottom: 12px;
     line-height: 1.6;
 }
 
+.article-references a,
 #articleReader .full-article a {
     color: #164b78;
     text-decoration: none;
@@ -862,15 +582,195 @@ footer p {
     overflow-wrap: anywhere;
 }
 
+.article-references a:hover,
 #articleReader .full-article a:hover {
     color: #b18419;
     text-decoration: underline;
 }
 
+/* =====================================================
+   UGE × UGDC CONNECTED DIGITAL ECOSYSTEM
+===================================================== */
 
-/* ARTICLE MOBILE RESPONSIVE DESIGN */
+.connected-ecosystem {
+    background: #071b3a;
+    color: #ffffff;
+    padding: 55px 20px;
+    margin: 30px 0;
+    border-left: 5px solid #d6a52e;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.connected-ecosystem .ecosystem-heading {
+    max-width: 850px;
+    margin: 0 auto 35px;
+}
+
+.connected-ecosystem .ecosystem-heading span {
+    color: #e5b83e;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.connected-ecosystem .ecosystem-heading h2 {
+    color: #e5b83e;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.connected-ecosystem .ecosystem-heading p {
+    color: #ffffff;
+    line-height: 1.8;
+}
+
+.connected-platforms {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.connected-card {
+    background: #102b50;
+    border: 1px solid #d6a52e;
+    border-radius: 10px;
+    padding: 24px;
+    text-align: left;
+    transition: transform .2s ease;
+}
+
+.connected-card:hover {
+    transform: translateY(-5px);
+}
+
+.connected-card h3 {
+    color: #e5b83e;
+    margin-bottom: 12px;
+}
+
+.connected-card p {
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.connected-card a {
+    display: inline-block;
+    background: #d6a52e;
+    color: #071b3a;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.connected-card a:hover {
+    background: #ffffff;
+    color: #071b3a;
+}
+
+.ecosystem-message {
+    max-width: 800px;
+    margin: 35px auto 0;
+    padding: 20px;
+    border-top: 1px solid #d6a52e;
+}
+
+.ecosystem-message h3 {
+    color: #e5b83e;
+    margin-bottom: 10px;
+}
+
+.ecosystem-message p {
+    color: #ffffff;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+    background: #071b3a;
+    color: white;
+    text-align: center;
+    padding: 25px 10px;
+    margin-top: 30px;
+}
+
+footer p {
+    margin: 5px;
+    color: #e5b83e;
+}
+
+/* =====================================================
+   MOBILE RESPONSIVE DESIGN
+===================================================== */
 
 @media (max-width: 600px) {
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav a {
+        width: 90%;
+        background: #102b50;
+    }
+
+    input {
+        width: 100%;
+    }
+
+    #home h2 {
+        font-size: 22px;
+    }
+
+    section {
+        padding: 22px 15px;
+    }
+
+    .language-box {
+        flex-wrap: wrap;
+    }
+
+    #learning-directory .articles-container {
+        grid-template-columns: 1fr;
+    }
+
+    #learning-directory .resource-card {
+        width: 100%;
+    }
+
+    #resourceSearch {
+        width: 100%;
+    }
+
+    #learning-directory > h3 {
+        font-size: 18px;
+    }
+
+    #uge-global-directory {
+        padding: 40px 4%;
+    }
+
+    .uge-directory-heading h2 {
+        font-size: 25px;
+    }
+
+    .uge-directory-grid {
+        grid-template-columns: 1fr;
+    }
 
     #articleSearchResults {
         grid-template-columns: 1fr;
@@ -885,17 +785,36 @@ footer p {
         padding: 10px;
     }
 
+    #articleReader .article-card,
     #articleReader .full-article {
         padding: 18px;
     }
 
+    #articleReader h2,
     #articleReader .full-article h2 {
         font-size: 22px;
     }
 
+    #articleReader p,
     #articleReader .full-article p {
         font-size: 15px;
         text-align: left;
+    }
+
+    .connected-ecosystem {
+        padding: 35px 15px;
+    }
+
+    .connected-ecosystem .ecosystem-heading h2 {
+        font-size: 23px;
+    }
+
+    .connected-platforms {
+        grid-template-columns: 1fr;
+    }
+
+    .connected-card {
+        padding: 20px;
     }
 
 }
