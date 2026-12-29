@@ -994,3 +994,45 @@ document.addEventListener("DOMContentLoaded", function() {
     console.log("UGE Digital Ecosystem Loaded Successfully!");
 
 });
+
+// UGE OFFICIAL WEBSITE SEARCH
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const input =
+    document.getElementById("officialWebsiteSearch");
+
+  const cards =
+    document.querySelectorAll(".official-card");
+
+  const noResults =
+    document.getElementById("officialNoResults");
+
+  if (!input) return;
+
+  input.addEventListener("input", function () {
+
+    const query = input.value.toLowerCase().trim();
+
+    let found = 0;
+
+    cards.forEach(function (card) {
+
+      const text =
+        (card.innerText + " " +
+        card.dataset.search).toLowerCase();
+
+      const match = text.includes(query);
+
+      card.style.display = match ? "" : "none";
+
+      if (match) found++;
+
+    });
+
+    noResults.style.display =
+      found === 0 ? "block" : "none";
+
+  });
+
+});

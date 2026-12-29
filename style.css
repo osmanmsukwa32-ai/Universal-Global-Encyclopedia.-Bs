@@ -818,3 +818,94 @@ footer p {
     }
 
 }
+
+/* UGE OFFICIAL WEBSITES */
+
+#official-websites {
+  background: #101827;
+  color: white;
+  padding: 35px 16px;
+}
+
+.official-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.official-header h2 {
+  color: #e9ad37;
+}
+
+.official-header p {
+  line-height: 1.7;
+}
+
+.official-search {
+  max-width: 650px;
+  margin: 20px auto;
+}
+
+.official-search input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 7px;
+  border: 1px solid #e9ad37;
+}
+
+.official-categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.official-categories a {
+  background: #1b3552;
+  color: white;
+  padding: 11px;
+  border-radius: 7px;
+  text-decoration: none;
+}
+
+.official-directory {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.official-card {
+  background: #192a40;
+  border: 1px solid #344961;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.official-card h3 {
+  color: #e9ad37;
+}
+
+.official-card p {
+  line-height: 1.6;
+}
+
+.official-card a {
+  display: block;
+  background: #244568;
+  color: white;
+  padding: 10px;
+  margin-top: 9px;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+.official-card a:hover {
+  background: #b78322;
+}
+
+@media(max-width:600px) {
+  .official-directory {
+    grid-template-columns: 1fr;
+  }
+}
